@@ -2,10 +2,10 @@ package tameablebat.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.ambient.BatModel;
-import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.BatRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -15,18 +15,17 @@ import net.minecraft.resources.Identifier;
 import tameablebat.access.AvatarRenderStateAccess;
 
 public class BatOnShoulderLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
-	private static final Identifier BAT_TEXTURE =
-			Identifier.withDefaultNamespace("textures/entity/bat.png");
-
+	private final BatRenderer batRenderer;
 	private final BatModel batModel;
 	private final BatRenderState batRenderState = new BatRenderState();
 
 	public BatOnShoulderLayer(
 			RenderLayerParent<AvatarRenderState, PlayerModel> parent,
-			EntityModelSet modelSet
+			EntityRendererProvider.Context context
 	) {
 		super(parent);
-		this.batModel = new BatModel(modelSet.bakeLayer(ModelLayers.BAT));
+		this.batRenderer = new BatRenderer(context);
+		this.batModel = this.batRenderer.getModel();
 	}
 
 	@Override
@@ -58,20 +57,22 @@ public class BatOnShoulderLayer extends RenderLayer<AvatarRenderState, PlayerMod
 	) {
 		poseStack.pushPose();
 		poseStack.translate(
-				leftShoulder ? 0.4F : -0.4F,
-				state.isCrouching ? -1.25F : -1.45F,
+				leftShoulder ? 0.42F : -0.42F,
+				state.isCrouching ? -0.68F : -0.88F,
 				0.0F
 		);
-		poseStack.scale(0.65F, 0.65F, 0.65F);
+		poseStack.scale(0.6F, 0.6F, 0.6F);
 
 		this.batRenderState.ageInTicks = state.ageInTicks;
 		this.batRenderState.isResting = false;
+
+		Identifier batTexture = this.batRenderer.getTextureLocation(this.batRenderState);
 
 		nodeCollector.submitModel(
 				this.batModel,
 				this.batRenderState,
 				poseStack,
-				this.batModel.renderType(BAT_TEXTURE),
+				this.batModel.renderType(batTexture),
 				packedLight,
 				OverlayTexture.NO_OVERLAY,
 				state.outlineColor
