@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "tameable-bat",
+	"version": "${version}",
+	"name": "Tameable Bat",
+	"description": "Tame bats with apples or carrots: they follow you, sit on your shoulder, and sleep upside down on ceilings.",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/tameable-bat/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"tameablebat.TameableBat"
+		]
+	},
+	"mixins": [
+		"tameable-bat.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

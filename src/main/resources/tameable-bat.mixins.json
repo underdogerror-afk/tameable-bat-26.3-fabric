@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "tameablebat.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BatMixin",
+		"PlayerMixin"
+	],
+	"client": [
+		"client.AvatarRenderStateMixin",
+		"client.AvatarRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
