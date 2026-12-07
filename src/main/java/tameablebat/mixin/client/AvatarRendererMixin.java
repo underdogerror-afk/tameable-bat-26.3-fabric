@@ -28,7 +28,7 @@ public abstract class AvatarRendererMixin
 			boolean slim,
 			CallbackInfo ci
 	) {
-		this.addLayer(new BatOnShoulderLayer(this, context.getModelSet()));
+		this.addLayer(new BatOnShoulderLayer(this, context));
 	}
 
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
